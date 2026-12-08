@@ -1,0 +1,31 @@
+# Watch a trained agent in sumo-gui (demo only; not part of any comparison).
+# python scripts/eval_rl.py --config configs/demo_gui.yaml --models hybrid_s1_rd600_best --days 2026-02-10 --workers 1
+# Hybrid agent, seed 1, on the EVENT version of 2026-02-10 (weekday; unannounced event, main inbound
+# approach S, 17:30-19:30), from 17:00 to 19:30. Outputs go to results/demo/ (never to phase results).
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation.yaml
+forecast: configs/forecast.yaml
+rl: configs/rl.yaml
+forecast_model_dir: results/phase3/model
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days_event
+  results_dir: results/demo
+  models_dir: results/phase4/models
+  baselines_dir: results/phase5/event
+
+run:
+  controllers: [actuated]
+  days: "2026-02-10"
+  use_incidents: true
+  use_libsumo: false              # the GUI needs TraCI
+  gui: true
+  gui_delay_ms: 60                # ~16 simulated seconds per real second; change with the GUI's Delay box
+  log_interval_s: 5
+  workers: 1
+  begin_s: 61200                  # 17:00
+  end_s: 70200                    # 19:30

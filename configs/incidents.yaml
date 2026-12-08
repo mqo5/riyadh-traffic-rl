@@ -1,0 +1,21 @@
+# Incident generator. Schedules are pre-sampled per day (own seed stream) and replayed
+# identically for every controller.
+enabled: true
+active_window_h: [6.0, 23.5]      # incidents start inside this window
+min_gap_same_approach_min: 10     # no two incidents overlap on one approach (+ this gap)
+
+stalled_vehicle:
+  rate_per_day: 1.5               # Poisson mean
+  duration_min: [3, 15]
+  lanes: [0, 1, 2]
+  position_from_stopline_m: [15, 200]
+
+lane_closure:
+  rate_per_day: 0.5
+  duration_min: [20, 60]
+  lanes: [0, 1, 2]
+
+demand_surge:
+  rate_per_day: 1.0
+  duration_min: [10, 30]
+  multiplier: [1.5, 3.0]          # extra demand = (multiplier - 1) x expected rate on that approach

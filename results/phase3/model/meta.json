@@ -1,0 +1,62 @@
+{
+  "calib": 0.9594168819257262,
+  "horizons": [
+    5,
+    10,
+    15
+  ],
+  "features": [
+    "approach",
+    "lag_5",
+    "lag_15",
+    "lag_30",
+    "lag_60",
+    "trend_5",
+    "prof_now_15",
+    "ratio_now_15",
+    "prof_target",
+    "yday_target",
+    "tod_sin",
+    "tod_cos",
+    "target_minute",
+    "weekday",
+    "is_weekend",
+    "is_friday",
+    "is_thursday",
+    "is_ramadan",
+    "school_day",
+    "min_to_dhuhr",
+    "min_to_maghrib",
+    "min_to_isha"
+  ],
+  "best_iteration": {
+    "5": 117,
+    "10": 98,
+    "15": 102
+  },
+  "config": {
+    "issue_every_min": 1,
+    "window_min": 5,
+    "horizons_min": [
+      5,
+      10,
+      15
+    ],
+    "lags_min": [
+      5,
+      15,
+      30,
+      60
+    ],
+    "min_coverage": 0.5,
+    "xgboost": {
+      "n_estimators": 600,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 5.0,
+      "early_stopping_rounds": 50
+    }
+  }
+}

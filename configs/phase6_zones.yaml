@@ -1,0 +1,39 @@
+# Camera zones per UA-DETRAC view (Phase 6). Image points in pixels (960x540), in this order:
+#   exit_a, exit_b, entry_b, entry_a
+# The exit edge is the stop line (or where vehicles leave the view); entry is the far end of the zone.
+# Lane 0 is on the exit_a side. Points may lie outside the image (road edges leaving the frame).
+# width_m / length_m are ESTIMATES from lane counts (3.5 m lanes) and lane-marking dashes, about
+# +-25%. Speed errors are relative and detection-vs-distance is fitted on the zone fraction, so they do
+# not depend on this scale; only absolute distances and m/s thresholds do.
+# Zones stay inside the annotated part of each view (UA-DETRAC leaves far / parked vehicles unlabelled).
+# Exit edges of MVI_40192/out (5.4 m), MVI_20011 (2 m), MVI_4071x (2 m) and MVI_40871 (3 m) were moved into
+# the zone because ground-truth boxes stop 0-1.7 m before the original line (check on GT only, no CV results).
+# Check: python scripts/check_zones.py  (writes results/phase6/zones/<seq>.jpg)
+zones:
+  MVI_40962:      # night expressway, traffic towards the camera
+    - {name: in, points: [[40, 530], [790, 530], [640, 60], [335, 60]], lanes: 4, width_m: 15.0, length_m: 55.0}
+  MVI_63521:      # rain, both carriageways
+    - {name: in, points: [[20, 530], [490, 530], [505, 20], [290, 20]], lanes: 3, width_m: 10.5, length_m: 45.0}
+    - {name: out, points: [[575, 20], [765, 20], [950, 530], [690, 530]], lanes: 3, width_m: 10.5, length_m: 45.0}
+  MVI_20011:      # day, towards the camera
+    - {name: in, points: [[452, 462], [845, 462], [640, 60], [520, 60]], lanes: 3, width_m: 10.5, length_m: 43.0}
+  MVI_40192:      # day expressway, both carriageways (annotations start at y ~100)
+    - {name: in, points: [[30, 525], [445, 525], [505, 110], [270, 110]], lanes: 4, width_m: 14.0, length_m: 55.0}
+    - {name: out, points: [[609, 150], [874, 150], [960, 525], [690, 525]], lanes: 4, width_m: 14.0, length_m: 49.6}
+  MVI_40871:      # rain, congested, oblique view, traffic moving right
+    - {name: in, points: [[846, 131], [773, 433], [130, 175], [310, 80]], lanes: 4, width_m: 15.0, length_m: 37.0}
+  MVI_40712: &mvi4071x      # day, wide road towards the camera (queues in 40714)
+    - {name: in, points: [[56, 447], [583, 447], [470, 150], [363, 150]], lanes: 4, width_m: 14.0, length_m: 43.0}
+  MVI_40714: *mvi4071x
+  MVI_40711: *mvi4071x
+  MVI_39361:      # day, approach to a signal, receding to the stop line before the crosswalk
+    - {name: in, points: [[595, 228], [800, 228], [1000, 530], [640, 530]], lanes: 3, width_m: 10.5, length_m: 35.0}
+  MVI_39501:      # day, towards the camera
+    - {name: in, points: [[480, 530], [900, 530], [600, 190], [470, 190]], lanes: 3, width_m: 10.5, length_m: 60.0}
+  MVI_40771: &mvi4077x      # night, approach to a signal, receding to the stop line (queues in 40772)
+    - {name: in, points: [[430, 183], [730, 183], [1060, 540], [395, 540]], lanes: 3, width_m: 10.5, length_m: 30.0}
+  MVI_40772: *mvi4077x
+  MVI_40775: *mvi4077x
+  MVI_40891: &mvi4089x      # rain, intersection; only the approach on the right is lane-aligned (queues at the island)
+    - {name: in, points: [[580, 300], [745, 300], [835, 110], [700, 110]], lanes: 2, width_m: 7.0, length_m: 30.0}
+  MVI_40892: *mvi4089x

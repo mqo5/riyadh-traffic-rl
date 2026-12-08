@@ -1,0 +1,433 @@
+{
+  "tls_id": "C",
+  "approaches": [
+    "N",
+    "E",
+    "S",
+    "W"
+  ],
+  "link_movements": [
+    "N_R",
+    "N_T",
+    "N_T",
+    "N_L",
+    "E_R",
+    "E_T",
+    "E_T",
+    "E_L",
+    "S_R",
+    "S_T",
+    "S_T",
+    "S_L",
+    "W_R",
+    "W_T",
+    "W_T",
+    "W_L"
+  ],
+  "free_links": [
+    0,
+    4,
+    8,
+    12
+  ],
+  "phase_names": [
+    "N",
+    "E",
+    "S",
+    "W"
+  ],
+  "stage_names": [
+    "green",
+    "flash",
+    "flash",
+    "flash",
+    "yellow",
+    "all_red"
+  ],
+  "states": [
+    [
+      "gGGGgrrrgrrrgrrr",
+      "gggggrrrgrrrgrrr",
+      "gGGGgrrrgrrrgrrr",
+      "gggggrrrgrrrgrrr",
+      "gyyygrrrgrrrgrrr",
+      "grrrgrrrgrrrgrrr"
+    ],
+    [
+      "grrrgGGGgrrrgrrr",
+      "grrrgggggrrrgrrr",
+      "grrrgGGGgrrrgrrr",
+      "grrrgggggrrrgrrr",
+      "grrrgyyygrrrgrrr",
+      "grrrgrrrgrrrgrrr"
+    ],
+    [
+      "grrrgrrrgGGGgrrr",
+      "grrrgrrrgggggrrr",
+      "grrrgrrrgGGGgrrr",
+      "grrrgrrrgggggrrr",
+      "grrrgrrrgyyygrrr",
+      "grrrgrrrgrrrgrrr"
+    ],
+    [
+      "grrrgrrrgrrrgGGG",
+      "grrrgrrrgrrrgggg",
+      "grrrgrrrgrrrgGGG",
+      "grrrgrrrgrrrgggg",
+      "grrrgrrrgrrrgyyy",
+      "grrrgrrrgrrrgrrr"
+    ]
+  ],
+  "in_lanes": {
+    "N": [
+      "in_N_1",
+      "in_N_2",
+      "in_N_3"
+    ],
+    "E": [
+      "in_E_1",
+      "in_E_2",
+      "in_E_3"
+    ],
+    "S": [
+      "in_S_1",
+      "in_S_2",
+      "in_S_3"
+    ],
+    "W": [
+      "in_W_1",
+      "in_W_2",
+      "in_W_3"
+    ]
+  },
+  "zone_lanes": {
+    "in_N_1": [
+      "in_N_bay_0",
+      "in_N_1"
+    ],
+    "in_N_2": [
+      "in_N_bay_1",
+      "in_N_2"
+    ],
+    "in_N_3": [
+      "in_N_bay_2",
+      "in_N_3"
+    ],
+    "in_E_1": [
+      "in_E_bay_0",
+      "in_E_1"
+    ],
+    "in_E_2": [
+      "in_E_bay_1",
+      "in_E_2"
+    ],
+    "in_E_3": [
+      "in_E_bay_2",
+      "in_E_3"
+    ],
+    "in_S_1": [
+      "in_S_bay_0",
+      "in_S_1"
+    ],
+    "in_S_2": [
+      "in_S_bay_1",
+      "in_S_2"
+    ],
+    "in_S_3": [
+      "in_S_bay_2",
+      "in_S_3"
+    ],
+    "in_W_1": [
+      "in_W_bay_0",
+      "in_W_1"
+    ],
+    "in_W_2": [
+      "in_W_bay_1",
+      "in_W_2"
+    ],
+    "in_W_3": [
+      "in_W_bay_2",
+      "in_W_3"
+    ]
+  },
+  "full_chains": {
+    "in_N_1": [
+      "in_N_1",
+      "in_N_bay_0",
+      "in_N_up_0"
+    ],
+    "in_N_2": [
+      "in_N_2",
+      "in_N_bay_1",
+      "in_N_up_1"
+    ],
+    "in_N_3": [
+      "in_N_3",
+      "in_N_bay_2",
+      "in_N_up_2"
+    ],
+    "in_E_1": [
+      "in_E_1",
+      "in_E_bay_0",
+      "in_E_up_0"
+    ],
+    "in_E_2": [
+      "in_E_2",
+      "in_E_bay_1",
+      "in_E_up_1"
+    ],
+    "in_E_3": [
+      "in_E_3",
+      "in_E_bay_2",
+      "in_E_up_2"
+    ],
+    "in_S_1": [
+      "in_S_1",
+      "in_S_bay_0",
+      "in_S_up_0"
+    ],
+    "in_S_2": [
+      "in_S_2",
+      "in_S_bay_1",
+      "in_S_up_1"
+    ],
+    "in_S_3": [
+      "in_S_3",
+      "in_S_bay_2",
+      "in_S_up_2"
+    ],
+    "in_W_1": [
+      "in_W_1",
+      "in_W_bay_0",
+      "in_W_up_0"
+    ],
+    "in_W_2": [
+      "in_W_2",
+      "in_W_bay_1",
+      "in_W_up_1"
+    ],
+    "in_W_3": [
+      "in_W_3",
+      "in_W_bay_2",
+      "in_W_up_2"
+    ]
+  },
+  "lane_offsets": {
+    "in_N_1": 0.0,
+    ":n_u_in_0_1": 32.83,
+    "in_N_bay_0": 41.41,
+    ":n_bay_in_0_0": 133.24,
+    "in_N_up_0": 141.48000000000002,
+    "in_N_2": 0.0,
+    ":n_u_in_0_2": 32.83,
+    "in_N_bay_1": 41.41,
+    ":n_bay_in_0_1": 133.24,
+    "in_N_up_1": 141.48000000000002,
+    "in_N_3": 0.0,
+    ":n_u_in_0_3": 32.83,
+    "in_N_bay_2": 41.41,
+    ":n_bay_in_0_2": 133.24,
+    "in_N_up_2": 141.48000000000002,
+    "in_E_1": 0.0,
+    ":e_u_in_0_1": 32.83,
+    "in_E_bay_0": 41.41,
+    ":e_bay_in_0_0": 133.24,
+    "in_E_up_0": 141.48000000000002,
+    "in_E_2": 0.0,
+    ":e_u_in_0_2": 32.83,
+    "in_E_bay_1": 41.41,
+    ":e_bay_in_0_1": 133.24,
+    "in_E_up_1": 141.48000000000002,
+    "in_E_3": 0.0,
+    ":e_u_in_0_3": 32.83,
+    "in_E_bay_2": 41.41,
+    ":e_bay_in_0_2": 133.24,
+    "in_E_up_2": 141.48000000000002,
+    "in_S_1": 0.0,
+    ":s_u_in_0_1": 32.83,
+    "in_S_bay_0": 41.41,
+    ":s_bay_in_0_0": 133.24,
+    "in_S_up_0": 141.48000000000002,
+    "in_S_2": 0.0,
+    ":s_u_in_0_2": 32.83,
+    "in_S_bay_1": 41.41,
+    ":s_bay_in_0_1": 133.24,
+    "in_S_up_1": 141.48000000000002,
+    "in_S_3": 0.0,
+    ":s_u_in_0_3": 32.83,
+    "in_S_bay_2": 41.41,
+    ":s_bay_in_0_2": 133.24,
+    "in_S_up_2": 141.48000000000002,
+    "in_W_1": 0.0,
+    ":w_u_in_0_1": 32.83,
+    "in_W_bay_0": 41.41,
+    ":w_bay_in_0_0": 133.24,
+    "in_W_up_0": 141.48000000000002,
+    "in_W_2": 0.0,
+    ":w_u_in_0_2": 32.83,
+    "in_W_bay_1": 41.41,
+    ":w_bay_in_0_1": 133.24,
+    "in_W_up_1": 141.48000000000002,
+    "in_W_3": 0.0,
+    ":w_u_in_0_3": 32.83,
+    "in_W_bay_2": 41.41,
+    ":w_bay_in_0_2": 133.24,
+    "in_W_up_2": 141.48000000000002
+  },
+  "lane_lengths": {
+    "in_N_1": 32.83,
+    ":n_u_in_0_1": 8.58,
+    "in_N_bay_0": 91.83,
+    ":n_bay_in_0_0": 8.24,
+    "in_N_up_0": 236.0,
+    "in_N_2": 32.83,
+    ":n_u_in_0_2": 8.58,
+    "in_N_bay_1": 91.83,
+    ":n_bay_in_0_1": 8.24,
+    "in_N_up_1": 236.0,
+    "in_N_3": 32.83,
+    ":n_u_in_0_3": 8.58,
+    "in_N_bay_2": 91.83,
+    ":n_bay_in_0_2": 8.24,
+    "in_N_up_2": 236.0,
+    "in_E_1": 32.83,
+    ":e_u_in_0_1": 8.58,
+    "in_E_bay_0": 91.83,
+    ":e_bay_in_0_0": 8.24,
+    "in_E_up_0": 236.0,
+    "in_E_2": 32.83,
+    ":e_u_in_0_2": 8.58,
+    "in_E_bay_1": 91.83,
+    ":e_bay_in_0_1": 8.24,
+    "in_E_up_1": 236.0,
+    "in_E_3": 32.83,
+    ":e_u_in_0_3": 8.58,
+    "in_E_bay_2": 91.83,
+    ":e_bay_in_0_2": 8.24,
+    "in_E_up_2": 236.0,
+    "in_S_1": 32.83,
+    ":s_u_in_0_1": 8.58,
+    "in_S_bay_0": 91.83,
+    ":s_bay_in_0_0": 8.24,
+    "in_S_up_0": 236.0,
+    "in_S_2": 32.83,
+    ":s_u_in_0_2": 8.58,
+    "in_S_bay_1": 91.83,
+    ":s_bay_in_0_1": 8.24,
+    "in_S_up_1": 236.0,
+    "in_S_3": 32.83,
+    ":s_u_in_0_3": 8.58,
+    "in_S_bay_2": 91.83,
+    ":s_bay_in_0_2": 8.24,
+    "in_S_up_2": 236.0,
+    "in_W_1": 32.83,
+    ":w_u_in_0_1": 8.58,
+    "in_W_bay_0": 91.83,
+    ":w_bay_in_0_0": 8.24,
+    "in_W_up_0": 236.0,
+    "in_W_2": 32.83,
+    ":w_u_in_0_2": 8.58,
+    "in_W_bay_1": 91.83,
+    ":w_bay_in_0_1": 8.24,
+    "in_W_up_1": 236.0,
+    "in_W_3": 32.83,
+    ":w_u_in_0_3": 8.58,
+    "in_W_bay_2": 91.83,
+    ":w_bay_in_0_2": 8.24,
+    "in_W_up_2": 236.0,
+    "in_N_bay_3": 91.83,
+    "in_N_0": 32.83,
+    "in_E_bay_3": 91.83,
+    "in_E_0": 32.83,
+    "in_S_bay_3": 91.83,
+    "in_S_0": 32.83,
+    "in_W_bay_3": 91.83,
+    "in_W_0": 32.83
+  },
+  "approach_lanes": {
+    "N": [
+      "in_N_up_0",
+      "in_N_up_1",
+      "in_N_up_2",
+      "in_N_bay_0",
+      "in_N_bay_1",
+      "in_N_bay_2",
+      "in_N_bay_3",
+      "in_N_0",
+      "in_N_1",
+      "in_N_2",
+      "in_N_3"
+    ],
+    "E": [
+      "in_E_up_0",
+      "in_E_up_1",
+      "in_E_up_2",
+      "in_E_bay_0",
+      "in_E_bay_1",
+      "in_E_bay_2",
+      "in_E_bay_3",
+      "in_E_0",
+      "in_E_1",
+      "in_E_2",
+      "in_E_3"
+    ],
+    "S": [
+      "in_S_up_0",
+      "in_S_up_1",
+      "in_S_up_2",
+      "in_S_bay_0",
+      "in_S_bay_1",
+      "in_S_bay_2",
+      "in_S_bay_3",
+      "in_S_0",
+      "in_S_1",
+      "in_S_2",
+      "in_S_3"
+    ],
+    "W": [
+      "in_W_up_0",
+      "in_W_up_1",
+      "in_W_up_2",
+      "in_W_bay_0",
+      "in_W_bay_1",
+      "in_W_bay_2",
+      "in_W_bay_3",
+      "in_W_0",
+      "in_W_1",
+      "in_W_2",
+      "in_W_3"
+    ]
+  },
+  "arrival_lanes": {
+    "N": [
+      "in_N_up_0",
+      "in_N_up_1",
+      "in_N_up_2"
+    ],
+    "E": [
+      "in_E_up_0",
+      "in_E_up_1",
+      "in_E_up_2"
+    ],
+    "S": [
+      "in_S_up_0",
+      "in_S_up_1",
+      "in_S_up_2"
+    ],
+    "W": [
+      "in_W_up_0",
+      "in_W_up_1",
+      "in_W_up_2"
+    ]
+  },
+  "stop_edges": {
+    "N": "in_N",
+    "E": "in_E",
+    "S": "in_S",
+    "W": "in_W"
+  },
+  "net_file": "intersection.net.xml",
+  "tls_file": "tls.add.xml",
+  "det_file": "detectors.add.xml",
+  "decor_file": "decor.add.xml"
+}

@@ -1,0 +1,21 @@
+# Phase 1 experiment: generate days, run baselines.
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days
+  results_dir: results/phase1
+
+run:
+  controllers: [fixed, actuated]
+  days: all                       # "all", a split name (train/val/test) or a list of dates
+  use_incidents: true
+  use_libsumo: true               # faster; set false to use traci (needed for sumo-gui)
+  gui: false
+  log_interval_s: 5
+  workers: 4
+  begin_s: 0
+  end_s: 86400

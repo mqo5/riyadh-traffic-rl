@@ -1,0 +1,26 @@
+# Phase 4 experiment: train and check the RL agents (live-only, forecast-only, hybrid).
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation.yaml
+forecast: configs/forecast.yaml
+rl: configs/rl.yaml
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days
+  results_dir: results/phase4
+
+forecast_model_dir: results/phase3/model   # trained forecaster + trust scale from Phase 3
+
+run:
+  controllers: [actuated]
+  days: val                       # Phase 4 checks on val days; final comparison (test) is Phase 5
+  use_incidents: true
+  use_libsumo: true
+  gui: false
+  log_interval_s: 5
+  workers: 8
+  begin_s: 0
+  end_s: 86400

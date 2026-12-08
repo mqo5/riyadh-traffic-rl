@@ -1,0 +1,91 @@
+# Phase 5 scenario EVENT: event versions of the 14 test days (stadium/concert-type surges).
+# The events are UNANNOUNCED: they are added only to the generated routes (data/days_event);
+# the demand model, Webster plans, forecaster and agents do not know about them, so they test
+# the live camera and the trust gate. Incidents are identical to the normal test days.
+# Pattern = the 2026-01-22 event in demand.yaml (inbound surge, outbound surge on the opposite
+# approaches), main inbound approach rotated N, E, S, W over the days. Times by day type:
+#   weekday 17:30-19:30 / 22:00-23:30, weekend 16:30-18:30 / 21:30-23:00 (as the real events),
+#   Ramadan 20:30-22:00 / 23:00-24:00 (after Taraweeh; assumption, the day ends at 24:00).
+# 2026-02-07 keeps its real event from demand.yaml.
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation.yaml
+forecast: configs/forecast.yaml
+rl: configs/rl.yaml
+forecast_model_dir: results/phase3/model   # trained forecaster + trust scale from Phase 3
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days_event
+  results_dir: results/phase5/event
+  models_dir: results/phase4/models        # frozen Phase 4 agents (<variant>_s<seed>_rd600_best)
+  baselines_dir: results/phase5/event     # fixed + actuated are re-run on this scenario's days
+
+run:
+  controllers: [fixed, actuated]
+  days: test                      # held-out days, never used for training or selection
+  use_incidents: true
+  use_libsumo: true
+  gui: false
+  log_interval_s: 5
+  workers: 14
+  begin_s: 0
+  end_s: 86400
+
+scenario:
+  name: event
+  events:
+    - date: "2026-02-08"          # weekday, main inbound N
+      windows:
+        - {start_h: 17.5, end_h: 19.5, multipliers: {N: 1.9, E: 1.4, S: 1.1, W: 1.1}}   # inbound
+        - {start_h: 22.0, end_h: 23.5, multipliers: {N: 1.1, E: 1.1, S: 1.8, W: 1.6}}   # outbound
+    - date: "2026-02-09"          # weekday, main inbound E
+      windows:
+        - {start_h: 17.5, end_h: 19.5, multipliers: {N: 1.1, E: 1.9, S: 1.4, W: 1.1}}   # inbound
+        - {start_h: 22.0, end_h: 23.5, multipliers: {N: 1.6, E: 1.1, S: 1.1, W: 1.8}}   # outbound
+    - date: "2026-02-10"          # weekday, main inbound S
+      windows:
+        - {start_h: 17.5, end_h: 19.5, multipliers: {N: 1.1, E: 1.1, S: 1.9, W: 1.4}}   # inbound
+        - {start_h: 22.0, end_h: 23.5, multipliers: {N: 1.8, E: 1.6, S: 1.1, W: 1.1}}   # outbound
+    - date: "2026-02-11"          # weekday, main inbound W
+      windows:
+        - {start_h: 17.5, end_h: 19.5, multipliers: {N: 1.4, E: 1.1, S: 1.1, W: 1.9}}   # inbound
+        - {start_h: 22.0, end_h: 23.5, multipliers: {N: 1.1, E: 1.8, S: 1.6, W: 1.1}}   # outbound
+    - date: "2026-02-13"          # weekend, main inbound N
+      windows:
+        - {start_h: 16.5, end_h: 18.5, multipliers: {N: 1.9, E: 1.4, S: 1.1, W: 1.1}}   # inbound
+        - {start_h: 21.5, end_h: 23.0, multipliers: {N: 1.1, E: 1.1, S: 1.8, W: 1.6}}   # outbound
+    - date: "2026-02-14"          # weekend, main inbound E
+      windows:
+        - {start_h: 16.5, end_h: 18.5, multipliers: {N: 1.1, E: 1.9, S: 1.4, W: 1.1}}   # inbound
+        - {start_h: 21.5, end_h: 23.0, multipliers: {N: 1.6, E: 1.1, S: 1.1, W: 1.8}}   # outbound
+    - date: "2026-03-03"          # ramadan, main inbound S
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.1, E: 1.1, S: 1.9, W: 1.4}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.8, E: 1.6, S: 1.1, W: 1.1}}   # outbound
+    - date: "2026-03-04"          # ramadan, main inbound W
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.4, E: 1.1, S: 1.1, W: 1.9}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.1, E: 1.8, S: 1.6, W: 1.1}}   # outbound
+    - date: "2026-03-05"          # ramadan, main inbound N
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.9, E: 1.4, S: 1.1, W: 1.1}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.1, E: 1.1, S: 1.8, W: 1.6}}   # outbound
+    - date: "2026-03-06"          # ramadan, main inbound E
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.1, E: 1.9, S: 1.4, W: 1.1}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.6, E: 1.1, S: 1.1, W: 1.8}}   # outbound
+    - date: "2026-03-07"          # ramadan, main inbound S
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.1, E: 1.1, S: 1.9, W: 1.4}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.8, E: 1.6, S: 1.1, W: 1.1}}   # outbound
+    - date: "2026-03-08"          # ramadan, main inbound W
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.4, E: 1.1, S: 1.1, W: 1.9}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.1, E: 1.8, S: 1.6, W: 1.1}}   # outbound
+    - date: "2026-03-09"          # ramadan, main inbound N
+      windows:
+        - {start_h: 20.5, end_h: 22.0, multipliers: {N: 1.9, E: 1.4, S: 1.1, W: 1.1}}   # inbound
+        - {start_h: 23.0, end_h: 24.0, multipliers: {N: 1.1, E: 1.1, S: 1.8, W: 1.6}}   # outbound

@@ -1,0 +1,8 @@
+,avg_wait_s,avg_wait_s,avg_time_loss_s,avg_time_loss_s,avg_queue_veh,avg_queue_veh,throughput_veh,throughput_veh,max_wait_any_s,max_wait_any_s,mean_recovery_s,mean_recovery_s,teleports,teleports,onset_avg_wait_s,onset_avg_wait_s,onset_avg_queue_veh,onset_avg_queue_veh,onset_max_wait_s,onset_max_wait_s
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+controller,,,,,,,,,,,,,,,,,,,,
+actuated,35.9,,46.63,,22.76,,54405.29,,467.86,,263.91,,0.0,,30.14,,24.67,,226.86,
+fixed,42.76,,54.84,,27.06,,54378.71,,645.29,,399.46,,0.0,,36.49,,29.85,,393.29,
+rl_forecast,70.16,4.39,88.66,4.91,44.94,2.83,54331.19,6.93,994.05,34.03,464.72,1.84,0.0,0.0,43.84,0.15,35.45,0.08,533.29,13.19
+rl_hybrid,34.9,0.3,45.67,0.32,22.32,0.2,54416.29,10.19,460.71,16.11,381.74,113.95,0.0,0.0,30.55,0.17,25.25,0.13,240.29,20.07
+rl_live,34.95,0.06,45.73,0.09,22.36,0.04,54420.67,5.03,472.14,20.14,397.08,71.4,0.0,0.0,30.91,0.06,25.51,0.05,250.43,12.38

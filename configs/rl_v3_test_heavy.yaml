@@ -1,0 +1,36 @@
+# RL v3 test, scenario HEAVY: the v3 agents on the Phase 5 test days (see configs/rl_v3.yaml).
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation_cv_fast.yaml
+forecast: configs/forecast.yaml
+rl: configs/rl_fast.yaml
+forecast_model_dir: results/phase3/model   # trained forecaster + trust scale from Phase 3
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days_heavy
+  results_dir: results/rl_v3/test/heavy
+  models_dir: results/rl_v3/models         # RL v2 agents (<variant>_s<seed>_v2_best)
+  baselines_dir: results/phase5/heavy     # fixed + actuated are re-run on this scenario's days
+
+run:
+  controllers: []                 # baselines: results/phase5 (default) + results/phase5b (tuned); no camera
+  days: test                      # held-out days, never used for training or selection
+  use_incidents: true
+  use_libsumo: true
+  gui: false
+  log_interval_s: 5
+  workers: 14
+  begin_s: 0
+  end_s: 86400
+
+scenario:
+  name: heavy
+  peak_boost: {factor: 1.15, threshold: 0.6}   # must equal rl.heavy.peak_boost (tested)
+
+harness_actuated_timing:            # = results/phase5b/tuned_actuated/best.json (chosen on val days)
+  min_green_s: 19
+  max_green_s: 50
+  max_gap_s: 1.5

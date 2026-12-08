@@ -1,0 +1,18 @@
+# Phase 5b: tuned actuated baseline. Can a well-tuned actuated controller match the RL agent?
+# 1) grid search on the 7 val days (same days, incidents and selection metric as the RL checkpoint
+#    selection), 2) the best setting once on the 42 Phase 5 test days (normal / heavy / event).
+# python scripts/tune_actuated.py --config configs/tuned_actuated.yaml
+seed: 20260104                        # must equal the experiment configs' seed (checked)
+val_config: configs/phase4.yaml       # val days (run.days must be "val")
+test_configs:                         # Phase 5 scenarios (their RL / actuated runs are the reference)
+  - configs/phase5.yaml
+  - configs/phase5_heavy.yaml
+  - configs/phase5_event.yaml
+grid:                                 # every combination is checked by the safety validator
+  min_green_s: [19, 22, 25, 28]       # 19 = pedestrian minimum (current actuated)
+  max_green_s: [35, 42, 50]           # 50 = current; 50 is the largest that keeps max red <= 180 s
+  max_gap_s: [1, 1.5, 2, 3, 4]        # 3 = current; 1 and 1.5 added after the first grid's best sat at 2
+select_metric: avg_wait_s             # lowest mean over the val days (as for the RL checkpoints)
+results_dir: results/phase5b/tuned_actuated
+workers: 12
+bootstrap: {samples: 10000, seed: 20260104}

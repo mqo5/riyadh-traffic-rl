@@ -1,0 +1,33 @@
+# Phase 5b dashboard: explainable decisions (replay of Phase 5 runs + live mode).
+# streamlit run src/dashboard/app.py                      (reads this file; override: -- --config <yaml>)
+# python scripts/prepare_dashboard.py --config configs/dashboard.yaml   (optional: build caches up front)
+seed: 20260104                       # live runs use the scenario config's seed; kept here for the record
+
+phase5_dir: results/phase5           # summary tables (days.csv, paired.csv, ...) and plots/
+cache_dir: results/dashboard_cache   # flat decision tables + sensitivity reference (re-creatable)
+
+# scenario -> the Phase 5 experiment config it was run with (days, results, models, event windows)
+scenarios:
+  normal: configs/phase5.yaml
+  heavy: configs/phase5_heavy.yaml
+  event: configs/phase5_event.yaml
+
+explain:
+  # Typical value per input (median) for the sensitivity test: the agent's own logged states on
+  # these days of this scenario, one decision in `every`, agent in control only.
+  reference_scenario: normal
+  reference_seed: 1
+  reference_every: 10
+  top_groups: 3                      # show at most this many input groups per decision
+  min_change: 0.05                   # ... and only changes of P(next) at least this large
+
+live:
+  out_dir: results/live              # one sub-folder per live run (never over Phase 5 results)
+  scenario: event
+  model: hybrid_s1_rd600_best
+  day: "2026-02-10"                  # event day: unannounced event 17:30-19:30, main inbound S
+  begin: "17:00"
+  end: "19:30"
+  speed: 10.0                        # simulated seconds per real second (1 = real time)
+  gui: false                         # also open sumo-gui (TraCI; slower)
+  refresh_s: 1.0                     # dashboard refresh while a live run is going

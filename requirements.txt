@@ -1,0 +1,23 @@
+# Phase 1 (simulation + demand + baselines)
+numpy>=2.0
+pandas>=2.2
+pyyaml>=6.0
+pydantic>=2.7
+matplotlib>=3.8
+pytest>=8.0
+# Must match the installed SUMO version (SUMO_HOME)
+sumolib==1.28.0
+traci==1.28.0
+libsumo==1.28.0
+# Phase 3 (forecaster)
+xgboost>=3.0
+scikit-learn>=1.5          # needed by the XGBoost sklearn-style API
+# Phase 4 (RL agent); CPU torch: pip install torch --index-url https://download.pytorch.org/whl/cpu
+gymnasium>=1.0
+stable-baselines3>=2.4
+torch>=2.4
+tensorboard>=2.17
+# Phase 5b (dashboard)
+streamlit>=1.40
+plotly>=5.24
+pyarrow>=23,<24            # libsumo 1.28 is built against Arrow 23 (newer pyarrow triggers a warning)

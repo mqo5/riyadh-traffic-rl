@@ -1,0 +1,67 @@
+# Phase 6: real CV pipeline (YOLO + ByteTrack) -> the frozen LaneObservation format, measured on
+# UA-DETRAC, and the Phase 2 camera noise model recalibrated from those measurements.
+seed: 20260104
+
+data:
+  # UA-DETRAC (Wen et al., CVIU 2020; CC BY-NC-SA, research use) as a Zenodo copy: frames + YOLO-format
+  # boxes (no track ids, no ignore regions). Only the sequences below are fetched (HTTP range requests).
+  zip_url: https://zenodo.org/api/records/14030107/files/UA-DETRAC.zip/content
+  root: data/detrac                   # data/detrac/<seq>/img/*.jpg, labels/*.txt
+  fps: 25
+  width: 960
+  height: 540
+  # dev: choosing model / tracker settings (UA-DETRAC train split); eval: final numbers (val split)
+  sequences:
+    dev:  [MVI_40871, MVI_40962, MVI_63521, MVI_20011, MVI_40192]
+    eval: [MVI_40712, MVI_40714, MVI_40711, MVI_39361, MVI_39501, MVI_40771, MVI_40772, MVI_40775,
+           MVI_40891, MVI_40892]
+
+ground_truth:
+  classes: {0: car, 1: bus, 2: van, 3: other}     # Zenodo label ids (checked on a frame)
+  large: [bus, van, other]                        # can hide the vehicle behind them (Phase 2 "large_vtypes")
+  link_iou_min: 0.3                               # rebuilding GT tracks from per-frame boxes
+  link_max_gap: 5
+
+detector:
+  candidates: [yolo11n, yolo11s, yolo11m, yolo26n, yolo26s, yolo26m]   # COCO-pretrained, not fine-tuned
+  weights_dir: models/yolo
+  imgsz: 960
+  conf: 0.1                       # low: ByteTrack uses low-score boxes to keep tracks alive
+  tracker: configs/bytetrack.yaml
+  min_fps: 25                     # must keep up with the video (real time)
+  select_metric: count_mae        # chosen on the dev sequences
+
+zones: configs/phase6_zones.yaml
+results_dir: results/phase6
+
+conditions:                       # per sequence, read off the frames (UA-DETRAC weather labels are in the XML we lack)
+  MVI_40871: rain
+  MVI_40962: night
+  MVI_63521: rain
+  MVI_20011: day
+  MVI_40192: day
+  MVI_40712: day
+  MVI_40714: day
+  MVI_40711: day
+  MVI_39361: day
+  MVI_39501: day
+  MVI_40771: night
+  MVI_40772: night
+  MVI_40775: night
+  MVI_40891: rain
+  MVI_40892: rain
+
+observer:                         # same rules as configs/observation.yaml
+  interval_s: 5                   # flow window (camera interval)
+  stride_s: 1                     # error statistics use a capture every second (overlapping windows)
+  speed_window_s: 1.0
+  entry_band_m: 8.0               # flow_in: first seen within 8 m of the far edge (or crossed it)
+  truth_halt_speed_mps: 0.1       # rules.halt_speed_mps, applied to ground-truth tracks
+  cv_halt_speed_candidates: [0.1, 0.25, 0.5, 1.0, 1.5]   # CV speeds jitter: chosen on dev (queue MAE)
+
+matching:
+  iou_min: 0.5                    # standard detection criterion
+  event_tol_s: 1.0                # a CV stop-line crossing / zone entry matches a true one within 1 s
+  min_true_speed_mps: 2.0         # relative speed errors only for moving vehicles
+  occluder_cover: 0.3             # "behind a large vehicle": >= 30% of the box hidden by a nearer bus/van/truck
+workers: 8

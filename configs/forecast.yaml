@@ -1,0 +1,35 @@
+# Forecaster + trust gate (Phase 3).
+camera_logs_dir: results/phase2/actuated   # per-day observations.csv.gz from the simulated camera
+
+forecaster:
+  issue_every_min: 1              # a new forecast every minute
+  window_min: 5                   # predict inflow (veh/h) over a 5-min window ...
+  horizons_min: [5, 10, 15]       # ... ending this far ahead
+  lags_min: [5, 15, 30, 60]       # recent-history windows (camera, corrected)
+  min_coverage: 0.5               # windows with less valid camera coverage count as missing
+  xgboost:
+    n_estimators: 600
+    learning_rate: 0.05
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    early_stopping_rounds: 50
+
+trust:
+  residual_window_min: 10         # rolling window of 1-min residual checks
+  score_full_trust: 1.5           # mean |z| at or below this -> target trust 1
+  score_zero_trust: 3.5           # mean |z| at or above this -> target trust 0
+  anomaly_score: 2.5              # mean |z| above this ...
+  anomaly_min_minutes: 3          # ... for this many consecutive checks -> anomaly
+  incident_trust_cap: 0.2         # trust ceiling while a lane on the approach reports an incident flag
+  incident_hold_min: 2            # flags seen within this many minutes still count
+  incident_min_flagged_s: 30      # debounce: a lane flag must persist >= this long within a minute
+  # Queue beyond the camera zone: cars can only enter the zone as fast as the queue discharges, so
+  # flow_in measures capacity, not demand (a censored lower bound). The forecast cannot be verified.
+  saturation_queue_per_lane: 11   # a lane is full at this many stopped cars (about 13 fit in 100 m)
+  saturation_frame_share: 0.5     # a minute is saturated if >= this share of frames has a full lane
+  saturation_min_minutes: 2       # consecutive saturated minutes before trust is capped
+  saturation_trust_cap: 0.5       # trust ceiling while the zone is saturated (1.0 disables)
+  recovery_per_min: 0.07          # trust rises at most this much per minute (~15 min to recover)
+  min_scale_vph: 60               # floor for the Poisson-style residual scale

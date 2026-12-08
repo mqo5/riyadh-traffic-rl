@@ -1,0 +1,12 @@
+[project]
+name = "traffic-rl"
+version = "0.1.0"
+description = "Hybrid predictive + vision-based RL traffic signal control with explainability"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "sumo: needs a SUMO installation (auto-skipped when SUMO_HOME is missing)",
+]

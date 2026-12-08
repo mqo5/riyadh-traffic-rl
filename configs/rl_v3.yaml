@@ -1,0 +1,34 @@
+# RL v3 = decide-fast test (owner OK 2026-12-04), single intersection. Same as RL v2 (clone TUNED
+# actuated, calibrated camera, tuned-actuated warm-up/fallback/demos) except: decisions and camera
+# frames every 1 s, camera virtual detector (gap_s), variants live / live_gap (configs/rl_fast.yaml).
+# bash scripts/run_rl_v3.sh   (demos -> train -> val selection incl. the clone -> 42 test days)
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation_cv_fast.yaml
+forecast: configs/forecast.yaml
+rl: configs/rl_fast.yaml
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days
+  results_dir: results/rl_v3
+
+forecast_model_dir: results/phase3/model   # trained forecaster + trust scale from Phase 3
+
+run:
+  controllers: [actuated]
+  days: val                       # Phase 4 checks on val days; final comparison (test) is Phase 5
+  use_incidents: true
+  use_libsumo: true
+  gui: false
+  log_interval_s: 5
+  workers: 8
+  begin_s: 0
+  end_s: 86400
+
+harness_actuated_timing:            # = results/phase5b/tuned_actuated/best.json (chosen on val days)
+  min_green_s: 19
+  max_green_s: 50
+  max_gap_s: 1.5

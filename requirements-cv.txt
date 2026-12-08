@@ -1,0 +1,11 @@
+# Phase 6 vision environment (.venv-cv), kept apart from the RL venv so the RL runs keep their CPU torch.
+#   py -3.13 -m venv .venv-cv
+#   .venv-cv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   .venv-cv\Scripts\pip install -r requirements-cv.txt
+# Ultralytics is AGPL-3.0 (code that uses it must stay open source).
+ultralytics>=8.4,<8.5      # YOLO11 / YOLO26 + ByteTrack; brings opencv-python, pillow, requests
+scipy>=1.14
+pandas>=2.2
+pyarrow>=23
+pyyaml>=6.0
+numpy>=2.0

@@ -1,0 +1,46 @@
+# PREVIEW ONLY: a typical Riyadh signalized intersection, checked by the owner in sumo-gui
+# before the project switches to it.  python scripts/preview_riyadh.py
+# Owner feedback: 3 lanes per direction, 80 km/h, no countdown timers, fixed phase order per
+# intersection (differs between intersections). Owner's sketch of one approach, from the median
+# to the kerb: U-turn lane that turns around the median nose just BEFORE the intersection,
+# shielded by barriers on both sides and a barrier block, into its own lane on the other side; left-turn lane; two through
+# lanes; right-turn lane that passes behind a triangle island at the corner.
+seed: 20260104
+out_dir: sumo/preview_riyadh
+
+geometry:
+  approach_length_m: 400.0
+  lanes_per_direction: 3          # left + 2 through at the stop line (owner: usually 3)
+  speed_limit_kmh: 80
+  lane_width_m: 3.5
+  median_m: 10.0                  # median between the two directions; the U-turn lane is cut out of it
+  u_turn_m: 60.0                  # U-turn opening around the median nose, from the junction centre;
+                                  # the median continues beyond it up to the junction (barrier block)
+  bay_m: 100.0                    # the U-turn lane starts this far before the opening
+  right_bay_m: 40.0               # the right-turn lane starts this far before the junction (owner: shorter)
+  barrier_m: 25.0                 # concrete barriers (sabbat) beside the right-turn lane, by the light
+  uturn_barriers: false           # owner: no concrete barriers drawn at the U-turn
+  # Per approach:
+  #   right_turn: free_lane -> own lane on the kerb side, behind a triangle island at the corner;
+  #                            does not stop for the signal, gives way when joining
+  #               on_red    -> from the kerb through lane at the signal; also on red after stopping
+  #   u_turn:     true      -> own U-turn lane (barriers) around the median nose before the
+  #                            intersection, into its own lane on the other side (never waits)
+  approaches:
+    N: {right_turn: free_lane, u_turn: true}
+    E: {right_turn: free_lane, u_turn: true}
+    S: {right_turn: free_lane, u_turn: true}
+    W: {right_turn: free_lane, u_turn: true}
+
+signal:
+  # One road at a time: each road gets its left and through movements while the other three wait.
+  order: [N, E, S, W]             # fixed pattern for this intersection (clockwise)
+  flashing_green_s: 3             # green flashes before amber
+  yellow_s: 3
+  all_red_s: 2
+  green_s: {N: 35, E: 25, S: 35, W: 25}   # preview plan only, not tuned (cycle 152 s)
+
+demand:                           # preview traffic only (busy evening level), not the real model
+  duration_s: 3600
+  vph: {N: 1100, S: 1100, E: 750, W: 750}
+  turns: {R: 0.18, T: 0.60, L: 0.15, U: 0.07}

@@ -1,0 +1,4 @@
+controller,avg_wait_s,avg_time_loss_s,avg_queue_veh,throughput_veh,max_wait_any_s,mean_recovery_s,teleports,onset_avg_wait_s,onset_avg_queue_veh,onset_max_wait_s
+actuated,35.9,46.63,22.76,54405.29,467.86,263.91,0.0,30.14,24.67,226.86
+fixed,42.76,54.84,27.06,54378.71,645.29,399.46,0.0,36.49,29.85,393.29
+rl_live_s1_bc_bconly,37.51,48.33,24.0,54397.71,477.43,278.25,0.0,31.62,26.15,206.86

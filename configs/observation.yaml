@@ -1,0 +1,51 @@
+# Simulated camera observations: what a camera per approach would report.
+# Noise parameters are placeholders until Phase 6 measures the real CV pipeline.
+
+camera:
+  zone_length_m: 100.0            # visible distance from the stop line; must equal intersection detectors.e2_length_m
+  interval_s: 5                   # one observation every 5 s (= RL decision interval)
+  latency_s: 1                    # observation describes the scene latency_s before delivery
+
+# Incident-flag rules (same rules the real CV pipeline will use in Phase 6)
+# Times count GREEN seconds accumulated across cycles, so short actuated greens add up.
+rules:
+  halt_speed_mps: 0.1
+  stopped_vehicle_min_s: 20       # a vehicle stayed stationary through >= N s of green ...
+  stopped_min_clear_gap_m: 10.0   # ... with >= this much free road ahead (not just queued behind a car)
+  blocked_window_s: 15            # vehicles queued and no stop-line crossing during the last W s of green
+  large_vtypes: [van, bus, blocker]   # vehicle types that can occlude the vehicle behind them
+
+noise:
+  enabled: true
+  detection:
+    p_near: 0.98                  # detection probability at the stop line
+    p_far: 0.85                   # ... at the far end of the zone (linear in between)
+  occlusion:
+    p_hidden_behind_large: 0.35   # vehicle directly behind a van/bus (gap < max_gap_m) is hidden
+    max_gap_m: 10.0
+  false_positives_per_obs: 0.02   # Poisson mean of phantom vehicles per lane per observation
+  false_positive_halted_share: 0.5
+  speed_rel_sd: 0.10              # per-vehicle relative speed error
+  flow_false_per_obs: 0.01        # phantom line crossings per lane per observation
+  frame_dropout_prob: 0.01        # an approach's frame is missing for one observation
+  confidence_sd: 0.02
+  flags:
+    miss_prob: 0.10               # a true flag episode is never reported
+    false_alarm_per_lane_hour: 0.05
+    false_alarm_duration_s: [10, 60]
+
+# Camera conditions, pre-sampled per day (own seed stream) like incidents.
+conditions:
+  outages:                        # one camera (approach) offline
+    rate_per_day: 0.3
+    duration_s: [60, 900]
+  dust:                           # Riyadh dust storm: all cameras degraded
+    rate_per_day: 0.1
+    duration_min: [60, 240]
+    detection_factor: [0.4, 0.7]
+  glare:                          # low sun: east-facing camera at sunrise, west-facing at sunset
+    prob_per_event: 0.3           # chance per day for each of the sunrise / sunset events
+    duration_min: [30, 60]
+    detection_factor: [0.5, 0.8]
+    sunrise_approach: E           # camera watching the E approach looks east
+    sunset_approach: W

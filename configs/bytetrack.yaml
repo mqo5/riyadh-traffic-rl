@@ -1,0 +1,8 @@
+# ByteTrack settings for Phase 6 (Ultralytics tracker config; defaults of ultralytics 8.4).
+tracker_type: bytetrack
+track_high_thresh: 0.25   # first-stage association threshold
+track_low_thresh: 0.1     # second stage: low-score boxes may continue existing tracks
+new_track_thresh: 0.25    # a new track starts only above this score
+track_buffer: 30          # frames a lost track is kept (1.2 s at 25 fps)
+match_thresh: 0.8
+fuse_score: true

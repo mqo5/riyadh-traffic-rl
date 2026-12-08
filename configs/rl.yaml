@@ -1,0 +1,113 @@
+# Phase 4: RL agent, environment, safety, fallback, reward. Action space and reward were chosen by
+# the project owner (hard rule 3) -- do not change them without asking.
+
+env:
+  decision_interval_s: 5          # the agent acts every 5 s
+  episode_len_s: 7200             # 2-hour training episodes ...
+  warmup_s: 600                   # ... after 10 min of actuated control to fill the network
+  peak_episode_share: 0.6         # share of episodes placed around a peak onset
+  peak_lead_min: [15, 60]         # such episodes start this long before the onset
+  day_start_h: 0.0                # other episodes start uniformly in [day_start_h, day_end_h - 2 h] (pilot 1 used 5.0: nights never trained)
+  day_end_h: 24.0
+  heavy_share: 0.3                # share of episodes on heavy-demand days
+  incidents_per_episode:          # Poisson means; incidents are re-sampled for every episode
+    stalled_vehicle: 0.6
+    lane_closure: 0.25
+    demand_surge: 0.5
+
+heavy:
+  days_dir: data/days_heavy
+  peak_boost: {factor: 1.15, threshold: 0.6}
+
+# Action space (owner's choice, 2026-12-01, Riyadh layout with fixed road order N->E->S->W):
+# Discrete(2) = 0 keep the current green, 1 go to the next road (flashing green + amber + all-red
+# inserted, never skipped).
+
+# Reward (owner's choice), from the simulator's true state, used only for training:
+#   r = -queue_weight * (stopped vehicles on all incoming lanes) * queue_scale
+#       - fairness_weight * sum_approaches max(0, longest wait - fairness_limit_s) / fairness_limit_s
+reward:
+  queue_scale: 0.02               # 50 stopped vehicles -> -1
+  queue_weight: 1.0
+  fairness_limit_s: 90
+  fairness_weight: 1.0
+
+safety:
+  max_red_margin_s: 5             # plan so that no red exceeds max_red - margin (safety buffer)
+
+fallback:                          # hard rule 2: missing / low-confidence observations -> actuated
+  min_confidence: 0.4
+  enter_after: 3                  # consecutive bad decisions (15 s) before falling back
+  exit_after: 6                   # consecutive good decisions (30 s) before RL takes over again
+
+modes:
+  forecast_trust_min: 0.7         # "forecast-driven" mode needs overall trust >= this and no anomaly
+
+state:                             # building blocks per variant (same network size rules for all)
+  variants:
+    live: [live, phase, calendar]
+    forecast: [forecast, phase, calendar]
+    hybrid: [live, forecast, trust, phase, calendar]
+  norm:
+    count: 13.0                   # ~cars that fit in the 100 m camera zone per lane
+    flow_per_obs: 3.0
+    speed: 16.67
+    forecast_vph: 1500.0
+    time_in_phase_s: 60.0
+    red_s: 180.0
+
+agent:
+  algo: dqn
+  n_envs: 8
+  seeds: [1, 2, 3]
+  pilot_timesteps: 150000
+  checkpoint_every: 50000         # timesteps between saved checkpoints
+  dqn:
+    learning_rate: 0.0005
+    buffer_size: 200000
+    learning_starts: 5000
+    batch_size: 256
+    gamma: 0.97                   # ~ 33 decisions (~3 min) horizon
+    train_freq: 4
+    gradient_steps: 8              # 8 envs x train_freq 4 = 32 samples per update round -> ~1 update per 4 samples
+    target_update_interval: 2000
+    exploration_fraction: 0.3
+    exploration_final_eps: 0.03
+    net_arch: [256, 256]
+  ppo:
+    learning_rate: 0.0003
+    n_steps: 512                  # per env -> 4096 samples per update with 8 envs
+    batch_size: 256
+    n_epochs: 10
+    gamma: 0.97
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+    net_arch: [256, 256]
+  # Behaviour-cloning warm start (Phase 4 pilots: from-scratch DQN/PPO learned to switch at every
+  # min green; cloning SUMO actuated first gives the agent a sensible starting policy).
+  bc:
+    demo_episodes: 400            # actuated episodes recorded with the training episode sampler
+    demo_seed: 77                 # episode sampling seed for the demonstrations (same for all variants)
+    demo_workers: 14
+    epochs: 20
+    batch_size: 1024
+    learning_rate: 0.001
+    val_share: 0.1                # held-out demonstration episodes for the cloning accuracy
+    value_weight: 0.5             # value head pretrained on discounted returns under actuated
+    critic_warmup_steps: 200000   # first PPO steps update only the value head (policy frozen)
+    # Pilot (live, seed 1, val days): clone 37.5 s -> 35.0-35.6 s for 250k-600k steps (actuated 35.9 s),
+    # then drift (38.6 s at 1.5M). Full runs: 600k steps, early stopping on val days.
+    timesteps: 600000
+    select_checkpoints: [300000, 400000, 500000, 600000]
+    select_metric: avg_wait_s
+    finetune:                     # PPO after cloning: small, careful updates
+      learning_rate: 0.00005
+      n_steps: 512
+      batch_size: 256
+      n_epochs: 5
+      gamma: 0.97
+      gae_lambda: 0.95
+      clip_range: 0.1
+      ent_coef: 0.0
+      net_arch: [256, 256]

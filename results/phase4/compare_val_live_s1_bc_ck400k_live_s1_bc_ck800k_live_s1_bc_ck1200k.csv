@@ -1,0 +1,6 @@
+controller,avg_wait_s,avg_time_loss_s,avg_queue_veh,throughput_veh,max_wait_any_s,mean_recovery_s,teleports,onset_avg_wait_s,onset_avg_queue_veh,onset_max_wait_s
+actuated,35.9,46.63,22.76,54405.29,467.86,263.91,0.0,30.14,24.67,226.86
+fixed,42.76,54.84,27.06,54378.71,645.29,399.46,0.0,36.49,29.85,393.29
+rl_live_s1_bc_ck1200k,40.33,53.21,25.81,54373.71,492.57,537.68,0.0,32.11,26.3,264.57
+rl_live_s1_bc_ck400k,34.99,45.82,22.38,54414.86,479.86,319.64,0.0,30.92,25.52,257.14
+rl_live_s1_bc_ck800k,36.93,48.58,23.63,54404.14,441.43,649.45,0.0,31.52,25.91,258.71

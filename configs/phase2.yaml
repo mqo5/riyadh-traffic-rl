@@ -1,0 +1,22 @@
+# Phase 2 experiment: evaluate the simulated camera (observation layer) against ground truth.
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation.yaml
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days             # same generated days as Phase 1
+  results_dir: results/phase2
+
+run:
+  controllers: [actuated]         # controller driving the sim while we observe it
+  days: train                     # rules are tuned on these results, so val/test stay untouched
+  use_incidents: true
+  use_libsumo: true
+  gui: false
+  log_interval_s: 5
+  workers: 10
+  begin_s: 0
+  end_s: 86400

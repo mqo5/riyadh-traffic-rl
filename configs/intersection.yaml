@@ -1,0 +1,79 @@
+# One 4-way signalized intersection in the typical RIYADH layout (right-hand traffic), confirmed
+# by the project owner in sumo-gui (configs/riyadh_preview.yaml, 2026-12-01).
+# Approach names = where vehicles COME FROM (N = southbound traffic arriving from the north).
+# Per approach, from the median to the kerb:
+#   U-turn lane: cut out of the median, turns around the median nose BEFORE the junction into its
+#                own lane on the other side (never waits, never meets other traffic)
+#   left lane + (lanes_per_direction - 1) through lanes: signal-controlled, at the stop line
+#   right-turn lane: own lane by the corner, concrete barriers beside it, never stops for the signal
+# The two directions are separated by a median that continues up to the junction.
+name: riyadh_4way
+approaches: [N, E, S, W]          # clockwise order; used to derive turn destinations
+approach_length_m: 400.0
+speed_limit_mps: 22.22            # 80 km/h (owner)
+lane_width_m: 3.5
+lanes_per_direction: 3            # owner: usually 3 (2 through + left at the stop line)
+median_m: 10.0
+free_right_lane: true
+u_turn: true
+u_turn_m: 60.0                    # U-turn opening, from the junction centre (just before the stop line)
+u_bay_m: 100.0                    # the U-turn lane starts this far before the opening
+barrier_m: 25.0                   # concrete barriers beside the right-turn lane, by the light (drawn)
+fixed_order: true                 # Riyadh signals keep a fixed order of roads (owner)
+
+# One road at a time ("one phase per approach"), in this fixed order (clockwise).
+# Each road's green serves its through and left movements; right turns and U-turns run freely.
+phases:
+  - {name: N, movements: [N_T, N_L], kind: approach}
+  - {name: E, movements: [E_T, E_L], kind: approach}
+  - {name: S, movements: [S_T, S_L], kind: approach}
+  - {name: W, movements: [W_T, W_L], kind: approach}
+
+# Safety timing. Enforced in code (validator + RL safety layer), never learned.
+# Every green ends with flashing green -> amber -> all-red (Saudi practice), 8 s in total.
+timing:
+  flash_green_s: 3
+  yellow_s: 3
+  all_red_s: 2
+  min_green_s: 7
+  max_green_s: {approach: 50}     # 3 x (50 + 8) + own flash + all-red ... keeps every red <= 180 s
+  max_red_s: 180                  # worst-case red any movement may see
+  pedestrian:                     # crossing one carriageway to the median refuge (computed in code)
+    walk_s: 7
+    speed_mps: 1.2
+
+actuated:
+  max_gap_s: 3.0
+  detector_gap_s: 2.0
+  passing_time_s: 1.9
+
+webster:
+  saturation_flow_vphpl: 1800
+  left_saturation_factor: 0.95
+  startup_lost_s: 2.0
+  effective_green_extension_s: 2.0
+  cycle_min_s: 100               # 4 roads x (pedestrian minimum + 8 s clearance)
+  cycle_max_s: 160
+  # Time-of-day periods [start_h, end_h). One Webster plan per period per day type.
+  periods:
+    regular:
+      - [0, 6]
+      - [6, 9]
+      - [9, 13]
+      - [13, 19]
+      - [19, 24]
+    ramadan:
+      - [0, 3]
+      - [3, 9]
+      - [9, 14]
+      - [14, 19]
+      - [19, 24]
+
+detectors:
+  e2_length_m: 100.0              # lane-area detector at the stop line (queue observation)
+  upstream_loop_pos_m: 10.0       # E1 near edge start (inflow / arrivals)
+
+sim:
+  step_length_s: 1.0
+  time_to_teleport_s: 600
+  waiting_time_memory_s: 1800

@@ -1,0 +1,16 @@
+# Phase 5b forecast ablation: the frozen Phase 4 hybrid agents on the Phase 5 test days, with the
+# forecast inputs they see replaced (src/eval/ablation.py). Everything else is exactly Phase 5:
+# same scenario configs (days, incidents, camera seed, safety layer, fallback), same models and seeds.
+# python scripts/run_ablation.py --config configs/ablation_forecast.yaml
+# python scripts/analyze_ablation.py --config configs/ablation_forecast.yaml
+seed: 20260104                     # must equal the scenario configs' seed (checked)
+scenarios:                         # Phase 5 scenario configs (their results are the "hybrid" reference)
+  - configs/phase5.yaml
+  - configs/phase5_heavy.yaml
+  - configs/phase5_event.yaml
+variant: hybrid
+tag: rd600_best                    # models <variant>_s<seed>_<tag>; seeds from rl.yaml
+modes: [profile, constant]
+results_dir: results/phase5b/ablation   # <scenario>/rl_<model>_fc<mode>/<date>/
+workers: 12
+bootstrap: {samples: 10000, seed: 20260104}   # paired CIs over days (same method as Phase 5)

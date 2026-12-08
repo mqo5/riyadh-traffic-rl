@@ -1,0 +1,30 @@
+# Decision-interval probe (after RL v2; owner OK'd testing faster decisions, 2026-12-04).
+# Question: does the agent lose ~2 s to tuned actuated because it decides only every 5 s and cannot
+# see stop-line gaps? Test without learning: run the tuned-actuated gap-out rule THROUGH the agent's
+# path (ControlHarness: decision times, safety layer, camera fallback) at several decision intervals,
+# with two information sources (src/baselines/gap_out.py):
+#   actdet  gap at SUMO's own actuated detectors (= tuned actuated, only decided every k s)
+#   zone    time since the camera last saw a vehicle in the green road's 100 m zone (agent-visible data)
+#   camgap  the camera's virtual detector on the actdet line (detection prob. of the calibrated camera at
+#           that distance, ~0.85; no phantom crossings): the information a decide-fast agent would get
+# (A first version used the stop-line loop; discharge headways there are ~2 s, so a 1.5 s gap cut
+#  greens early. Its partial runs are in results/probe_interval/gap_loop_* and gap_camera_*: not used.)
+# For an interval k the camera also captures every k s, and the fallback counts are rescaled so that
+# they keep the same duration in seconds (15 s to enter, 30 s to leave). Everything else = rl_v2.
+# python scripts/probe_decision_interval.py --config configs/probe_decision_interval.yaml
+base: configs/rl_v2.yaml
+days: val
+results_dir: results/probe_interval
+workers: 12
+intervals_s: [1, 2, 5]
+infos: [actdet, zone, camgap]
+rule:                       # = tuned actuated (results/phase5b/tuned_actuated/best.json)
+  min_green_s: 19
+  max_green_s: 50
+  max_gap_s: 1.5
+fallback_enter_s: 15        # rl.yaml: enter_after 3 x 5 s
+fallback_exit_s: 30         # rl.yaml: exit_after 6 x 5 s
+references:                 # existing val runs, compared day by day
+  tuned_actuated: results/phase5b/tuned_actuated/val/actuated_min19_max50_gap1.5
+  default_actuated: results/phase1/actuated
+  v2_clone_live: [results/rl_v2/rl_live_s1_v2_bconly, results/rl_v2/rl_live_s2_v2_bconly, results/rl_v2/rl_live_s3_v2_bconly]

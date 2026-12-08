@@ -1,0 +1,38 @@
+# RL v2 (after Phase 6): train the agents again, same method and budget as Phase 4 (rd600), with two changes:
+#  1) SUMO actuated is re-timed to the tuned setting wherever the harness uses it: the recorded
+#     demonstrations (so the agent clones TUNED actuated), the warm-up and the fallback (hard rule 2);
+#  2) the camera noise is the one calibrated on real video (configs/observation_cv.yaml).
+# Reward, observation format and action space are unchanged. Variants: live + hybrid (forecast-only dropped).
+# python scripts/collect_demos.py --config configs/rl_v2.yaml
+# python scripts/train_all.py --config configs/rl_v2.yaml --init bc --tag v2 --variants live hybrid
+# python scripts/select_checkpoints.py --config configs/rl_v2.yaml --tag v2
+seed: 20260104
+intersection: configs/intersection.yaml
+demand: configs/demand.yaml
+incidents: configs/incidents.yaml
+observation: configs/observation_cv.yaml
+forecast: configs/forecast.yaml
+rl: configs/rl.yaml
+
+paths:
+  net_dir: sumo/net
+  days_dir: data/days
+  results_dir: results/rl_v2
+
+forecast_model_dir: results/phase3/model   # trained forecaster + trust scale from Phase 3
+
+run:
+  controllers: [actuated]
+  days: val                       # Phase 4 checks on val days; final comparison (test) is Phase 5
+  use_incidents: true
+  use_libsumo: true
+  gui: false
+  log_interval_s: 5
+  workers: 8
+  begin_s: 0
+  end_s: 86400
+
+harness_actuated_timing:            # = results/phase5b/tuned_actuated/best.json (chosen on val days)
+  min_green_s: 19
+  max_green_s: 50
+  max_gap_s: 1.5

@@ -1,0 +1,11 @@
+# Dashboard server settings (Phase 5b). Local only: the Live page can start simulation processes.
+[server]
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"

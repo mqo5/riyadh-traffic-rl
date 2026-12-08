@@ -1,0 +1,102 @@
+# Riyadh demand model. Levels in `profiles` are relative to the weekday PM peak (= 1.0).
+# Hourly values are placed at the hour centre (h + 0.5) and linearly interpolated.
+
+calendar:
+  ranges:
+    - {start: "2026-01-04", end: "2026-02-14", kind: normal}
+    - {start: "2026-02-18", end: "2026-03-09", kind: ramadan}
+  weekend_days: [Fri, Sat]
+  school_holidays: []             # list of {start, end}; schools assumed in session otherwise
+  event_days:
+    - date: "2026-01-22"          # Thursday evening event (e.g. stadium match)
+      windows:
+        - {start_h: 17.5, end_h: 19.5, multipliers: {N: 1.9, E: 1.4, S: 1.1, W: 1.1}}   # inbound
+        - {start_h: 22.0, end_h: 23.5, multipliers: {N: 1.1, E: 1.1, S: 1.8, W: 1.6}}   # outbound
+    - date: "2026-02-07"          # Saturday event
+      windows:
+        - {start_h: 16.5, end_h: 18.5, multipliers: {N: 1.2, E: 1.9, S: 1.2, W: 1.3}}
+        - {start_h: 21.5, end_h: 23.0, multipliers: {N: 1.3, E: 1.2, S: 1.2, W: 1.9}}
+
+# Fixed train/val/test split, decided now so evaluation days never leak into training.
+split:
+  val: ["2026-02-01", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05",
+        "2026-03-01", "2026-03-02"]
+  test: ["2026-02-07", "2026-02-08", "2026-02-09", "2026-02-10", "2026-02-11",
+         "2026-02-13", "2026-02-14",
+         "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-07",
+         "2026-03-08", "2026-03-09"]
+  # every other day is train
+
+prayer:
+  latitude: 24.7136
+  longitude: 46.6753
+  utc_offset_h: 3
+  fajr_angle_deg: 18.5            # Umm al-Qura
+  isha_offset_min: 90             # Isha = Maghrib + 90 min
+  isha_offset_ramadan_min: 120
+  asr_shadow_factor: 1
+
+# Peak hourly volume per approach (veh/h at profile level 1.0) and turning ratios.
+# Riyadh layout: right turns (R) and U-turns (U) have their own free lanes; only T and L wait
+# for the signal. U-turn shares are an assumption (U-turns are very common in Riyadh).
+approaches:
+  N: {peak_vph: 1250, turns: {L: 0.16, T: 0.60, R: 0.17, U: 0.07}}
+  S: {peak_vph: 1250, turns: {L: 0.16, T: 0.60, R: 0.17, U: 0.07}}
+  E: {peak_vph: 850,  turns: {L: 0.18, T: 0.56, R: 0.18, U: 0.08}}
+  W: {peak_vph: 850,  turns: {L: 0.18, T: 0.56, R: 0.18, U: 0.08}}
+
+# Tidal commute bias: inbound (N, E) heavier in the morning, outbound (S, W) heavier in the afternoon.
+directional_bias:
+  - {start_h: 6.0,  end_h: 9.5,  multipliers: {N: 1.10, E: 1.08, S: 0.90, W: 0.92}}
+  - {start_h: 13.0, end_h: 18.0, multipliers: {N: 0.92, E: 0.92, S: 1.08, W: 1.08}}
+
+profiles:
+  weekday:  [0.18, 0.12, 0.08, 0.06, 0.07, 0.15, 0.40, 0.66, 0.60, 0.50, 0.48, 0.52,
+             0.56, 0.74, 0.88, 1.00, 1.00, 0.90, 0.80, 0.66, 0.62, 0.60, 0.48, 0.32]
+  weekend:  [0.40, 0.30, 0.18, 0.10, 0.06, 0.06, 0.08, 0.12, 0.16, 0.22, 0.28, 0.32,
+             0.36, 0.40, 0.45, 0.50, 0.58, 0.68, 0.78, 0.85, 0.85, 0.85, 0.80, 0.65]
+  ramadan:  [0.75, 0.65, 0.45, 0.30, 0.15, 0.08, 0.08, 0.12, 0.30, 0.55, 0.60, 0.45,
+             0.42, 0.48, 0.62, 0.65, 0.55, 0.55, 0.40, 0.45, 0.55, 0.75, 0.85, 0.85]
+
+overlays:
+  thursday_evening: {start_h: 18.0, end_h: 24.0, factor: 1.2}
+  school:
+    # additive bumps (profile units) on school days (weekdays not in school_holidays)
+    regular:
+      - {start_h: 6.25, end_h: 7.5,  add: 0.12}     # drop-off
+      - {start_h: 12.0, end_h: 13.5, add: 0.12}     # dismissal
+    ramadan:
+      - {start_h: 8.75, end_h: 9.75, add: 0.10}
+      - {start_h: 13.0, end_h: 14.0, add: 0.10}
+  daily_prayer:
+    weight: 0.0                   # per user: regular prayers barely change traffic. 0 = disabled.
+    dip_depth: 0.4
+    duration_min: 20
+  jumuah:                         # Friday, anchored to computed Dhuhr
+    pre_min: 10
+    post_min: 45
+    factor: 0.35
+    rebound_min: 30
+    rebound_factor: 1.15
+  ramadan:
+    pre_iftar_start_min: 90       # minutes before Maghrib
+    pre_iftar_end_min: 10
+    pre_iftar_factor: 1.35
+    iftar_dip_min: 45             # after Maghrib
+    iftar_factor: 0.2
+    late_night_start_after_isha_min: 60   # Taraweeh end
+    late_night_end_h: 1.5         # wraps past midnight (applied to 00:00-01:30 of each day)
+    late_night_factor: 1.15
+    weekend_day_factor: 0.75      # 08:00-17:00 lighter on Ramadan Fri/Sat
+  ramp_min: 10                    # windows fade in/out over this many minutes (no hard steps)
+
+noise:
+  interval_min: 5
+  day_sigma: 0.06                 # lognormal day-level factor
+  interval_sigma: 0.10            # lognormal per-interval, per-approach factor
+  interval_ar1: 0.7               # autocorrelation of the interval noise (log space)
+
+vehicle_mix:
+  passenger: {share: 0.92, pcu: 1.0, length: 4.8, accel: 2.6, decel: 4.5, sigma: 0.5, minGap: 2.5}
+  van:       {share: 0.05, pcu: 1.5, length: 6.5, accel: 2.0, decel: 4.0, sigma: 0.5, minGap: 2.5}
+  bus:       {share: 0.03, pcu: 2.0, length: 12.0, accel: 1.2, decel: 4.0, sigma: 0.5, minGap: 3.0}

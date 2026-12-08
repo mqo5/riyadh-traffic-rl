@@ -1,0 +1,46 @@
+.venv/
+.venv-cv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.addlist.tmp
+
+# Generated simulation inputs: all re-creatable from configs + seed
+# (scripts/build_network.py, generate_days.py)
+data/
+sumo/net/*.xml
+sumo/net/*.cfg
+sumo/preview_riyadh/
+
+# Results: only reports, plots, small summary tables, the forecaster and the demo GIF are tracked.
+# Per-day logs, trained agents, demonstrations and caches are re-creatable from configs + seeds.
+results/**
+!results/**/
+!results/**/*.md
+!results/**/*.png
+!results/**/*.gif
+!results/**/*.csv
+!results/phase3/model/*
+results/**/raw/
+results/**/rl_*/
+results/**/fixed*/
+results/**/actuated*/
+results/**/green_wave/
+results/**/gap_*/
+results/**/_*/
+results/**/models/
+results/**/demos/
+results/**/cache/
+results/dashboard_cache/
+results/live/
+results/phase6/video/
+results/phase6/tracks/
+results/phase6/obs_eval/
+
+# Training logs, CV datasets and weights
+runs/
+models/yolo/
+*.pt
+
+# Local assistant notes (not part of the project)
+CLAUDE.md
